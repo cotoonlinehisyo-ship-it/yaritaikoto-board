@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>やりたいことボード</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<meta name="theme-color" content="#d7c5f8">
+<meta name="apple-mobile-web-app-title" content="やりたいこと">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;src:url(fonts/zen-maru-gothic-500.woff2);font-display:swap}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;src:url(fonts/zen-maru-gothic-700.woff2);font-display:swap}
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;src:url(fonts/zen-maru-gothic-latin-500.woff2);font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;src:url(fonts/zen-maru-gothic-latin-700.woff2);font-display:swap;unicode-range:U+0000-00FF}
+/* 色はすべてペガサスと羊の絵から。文字色だけ、同じ紫を読める濃さまで沈めたもの */
+:root{color-scheme:light;--lav:#d7c5f8;--lav2:#eae0fc;--mint:#d3f0e8;--mint2:#e9f8f4;--pink:#fbdce3;--pink2:#fdeff2;--horn:#f9dcc0;--horn2:#fdf1e4;--line:#a994cd;--ink:#43365f;--sub:#6b5d87;--white:#fefefe;--warn:#a83c5b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:auto}
+body{margin:0;background:var(--white);color:var(--ink);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+header{background:linear-gradient(#d7c5f8,#eae0fc 60%,#fbdce3);position:relative;overflow:hidden}
+header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;min-height:270px}
+.cl{position:absolute;height:auto}
+.c1{left:47%;top:16px;width:clamp(110px,14vw,200px)}.c2{right:1.5%;top:14px;width:clamp(84px,10vw,140px)}
+.hill{position:absolute;left:50%;top:calc(100% - max(100vw,900px)*.055);width:max(100%,900px);transform:translateX(-50%)}
+.hill img{display:block;width:100%;height:auto}
+.hill::after{content:"";position:absolute;left:0;right:0;top:calc(max(100vw,900px)*.055 - 34px);height:36px;background:linear-gradient(#fefefe00,#fefefe)}
+.ttl{align-self:center;padding-bottom:44px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;font-weight:700}
+.ttl p{margin:0}
+.pair{display:flex;align-items:flex-end;padding-top:20px}
+.pair img{display:block;height:auto;transition:width .35s}
+.pair img.on{width:235px}.pair img{width:150px}
+.pair img+img{margin-left:-6px}
+
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:14px}
+nav a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:30px;border:2px dashed var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;background:var(--white)}
+nav a img{width:46px;height:auto}
+nav a[aria-current=page]{background:var(--lav);border-style:solid}
+nav a:last-child[aria-current=page]{background:var(--horn)}
+
+.tools{display:flex;gap:10px;margin:16px 0}.tools input{flex:1}
+input,textarea,select{width:100%;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 13px;min-height:46px}
+.tools select{width:auto}
+textarea{min-height:84px;resize:vertical;line-height:1.6;display:block}
+::placeholder{color:#8779a3;opacity:1}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font-weight:700;white-space:nowrap}
+button.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+button.txt{border-color:transparent;background:none;padding:0 10px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;padding-bottom:70px}
+.col{border-radius:30px;padding:18px}
+.books .want{background:var(--lav2)}.books .done{background:var(--mint)}
+.wishes .want{background:var(--horn2)}.wishes .done{background:var(--pink)}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h2{margin:0;font-size:22px;line-height:1.2;font-weight:700}
+.ch .n{flex:1}
+.sum{margin:-4px 0 12px}
+.sum b{font-size:26px;line-height:1.1}
+.cards{display:grid;gap:12px}
+.card{background:#fff;border-radius:20px;padding:16px}
+.card h3{margin:0;font-size:18px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+.by{color:var(--sub);font-size:14px}
+.when{font-size:14px;margin:2px 0 0;font-weight:700}
+.when.over{color:var(--warn)}
+dl{margin:10px 0 0;display:grid;gap:8px}
+dt{font-size:13px;color:var(--sub)}
+dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.acts .go{background:var(--lav);border-color:var(--line)}
+.wishes .acts .go{background:var(--horn)}
+.empty{text-align:center;padding:10px 10px 18px}
+.empty img{width:150px;height:auto}
+.empty p{margin:6px 0 0}
+
+#web{border-top:2px dashed var(--lav);padding:18px 0 90px;font-size:14px}
+#web p{margin:0 0 10px}
+#home{background:var(--mint2);border-radius:18px;padding:12px 16px;margin:14px 0 0;font-size:14px}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--white);border-radius:28px;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto}
+dialog::backdrop{background:rgba(67,54,95,.5)}
+.dh{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--lav2)}
+.dh img{width:70px;height:auto}
+.wi .dh{background:var(--horn)}
+form{padding:18px 20px 20px;display:grid;gap:14px}
+label span,.lab{display:block;font-size:14px;margin-bottom:4px;font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{font-weight:500;padding:0 13px}
+details{border-top:2px dashed var(--lav);padding-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+summary::before{content:"＋";margin-right:6px}details[open] summary::before{content:"－"}
+details>div{display:grid;gap:14px}
+.fa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fa i{flex:1}
+#err{color:var(--warn);margin:0;font-weight:700}
+#note{background:var(--pink);padding:10px 20px;text-align:center}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:26px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px);min-height:48px}
+#toast button{background:none;color:#fff;border-color:#fff;min-height:36px}
+@media(max-width:760px){
+header .wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+.ttl{padding:22px 0 0}
+.pair{justify-content:center;padding-top:6px}
+.pair img.on{width:170px}.pair img{width:115px}
+.c1{left:auto;right:-22px;top:92px;width:112px}.c2{right:auto;left:-26px;top:118px;width:96px}
+}
+@media(max-width:640px){
+.wrap{padding:0 16px}.board{grid-template-columns:minmax(0,1fr)}
+nav a{font-size:16px;gap:6px}nav a img{width:38px}
+.col{padding:14px;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<img class="cl c1" src="c1.webp" width="566" height="328" alt=""><img class="cl c2" src="c2.webp" width="420" height="260" alt="">
+<div class="hill"><img src="c3.webp" width="1600" height="200" alt=""></div>
+<div class="wrap">
+<div class="ttl"><h1>やりたいことボード</h1><p id="lead">読み込んでいます…</p></div>
+<div class="pair"><img id="peg" src="p1.webp" width="446" height="419" alt="ラベンダー色のたてがみのペガサス"><img id="shp" src="s1.webp" width="419" height="377" alt="ふわふわの羊"></div>
+</div>
+</header>
+<div id="note" role="status" hidden></div>
+<main class="wrap">
+<nav aria-label="切り替え"><a href="#books"><img src="p2.webp" alt="">読書</a><a href="#wishes"><img src="s2.webp" alt="">やりたいこと</a></nav>
+<p id="home" hidden><b>書き始める前に、ホーム画面に追加してください。</b><br>iPhoneは共有ボタン、Androidはメニューの中の「ホーム画面に追加」です。先に書いた記録は、追加した後の画面に出ないことがあります。</p>
+<div class="tools"><input id="q" type="search" placeholder="ことばで探す" aria-label="ことばで探す"><select id="yr" aria-label="終わったものの年"></select></div>
+<div class="board" id="board">
+<section class="col want"><div class="ch"><h2 id="wT"></h2><span class="n" id="wN"></span><button class="pri" data-new="want">＋ 追加</button></div><div class="cards" id="wL"></div></section>
+<section class="col done"><div class="ch"><h2 id="dT"></h2><span class="n" id="dN"></span><button data-new="done">＋ 追加</button></div><p class="sum" id="dS" hidden></p><div class="cards" id="dL"></div></section>
+</div>
+<footer id="web" hidden>
+<p>記録は、この端末のブラウザーの中だけに保存されます。ブラウザーの閲覧データを消すと記録も消えるため、ときどき書き出しておくと安心です。</p>
+<button id="out">記録を書き出す</button> <button id="in">記録を読み込む</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+<div class="dh"><img id="dlgI" src="p2.webp" alt=""><h2 id="dlgT"></h2></div>
+<form id="f" autocomplete="off" novalidate></form>
+</dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="tu">元に戻す</button></div>
+
+<script src="store.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const jd=s=>{if(!s)return'';const d=pd(s);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`};
+const yen=n=>Number(n).toLocaleString('ja-JP')+'円';
+
+/* 種類ごとの言葉と項目。項目は [キー, 見出し, 入力の種類, 入力例] */
+const K={
+ books:{want:'読みたい本',done:'読んだ本',go:'読んだ',back:'読みたい本に戻す',unit:'冊',img:['p2.webp','p3.webp'],
+  base:[['title','本のタイトル','text',''],['author','著者（なくてもOK）','text','']],
+  w:[['due','いつまでに','due'],['why','なんのために','area','例：仕事に活かしたい、気分転換に']],
+  d:[['doneAt','いつ読んだ','date'],['summary','本の概要','area','どんな本だった？'],['impressed','響いた内容','area','心に残ったところ、使ってみたいこと'],['recommend','どんな人におすすめする？','area','例：働き方に迷っている人']],
+  e:['読みたい本は、まだありません。気になる一冊を追加してみましょう。','読み終わった本が、ここに並びます。'],old:'読む前に書いたこと'},
+ wishes:{want:'やりたいこと',done:'やったこと',go:'やった',back:'やりたいことに戻す',unit:'件',img:['s2.webp','s3.webp'],
+  base:[['title','やりたいこと','text','']],
+  w:[['due','いつまでに','due'],['why','なんのために','area','やったらどうなれそう？'],['whyNot','今やっていない理由','area','例：時間がない、一人だと行きにくい']],
+  d:[['doneAt','いつやった','date'],['review','どうだったか','area','やってみた感想'],['cost','かかった費用（円）','num','例：3500']],
+  e:['やりたいことは、まだありません。小さなことから書いてみましょう。','やったことが、ここに並びます。'],old:'やる前に書いたこと'}
+};
+const data={books:[],wishes:[]};
+const loaded={books:false,wishes:false};
+let db=null,cur=null,undo=null,tt,busy=false; // cur = 開いている入力画面 {kind,item,state,isNew}
+
+const view=()=>location.hash==='#wishes'?'wishes':'books';
+function toast(m,fn){$('#tm').textContent=m;undo=fn||null;$('#tu').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,fn?8000:3500)}
+$('#tu').onclick=async()=>{const f=undo;undo=null;$('#toast').hidden=true;if(f)await f()};
+function note(m){$('#note').textContent=m||'';$('#note').hidden=!m}
+
+async function save(kind,it){
+  if(!db){toast('保存先につながっていません');return false}
+  const {id,...d}=it;d.updatedAt=new Date().toISOString();
+  try{await db.doc(kind+'/'+id).set(d);return true}catch(e){toast('保存できませんでした（'+(e&&e.code||'通信エラー')+'）');return false}
+}
+async function del(kind,it){try{await db.doc(kind+'/'+it.id).delete();toast('削除しました',()=>save(kind,it));return true}catch(e){toast('削除できませんでした');return false}}
+
+/* ---------- 表示 ---------- */
+function dueText(s){
+  const n=Math.round((pd(s)-pd(today()))/864e5);
+  return [jd(s)+'まで'+(n<0?`（${-n}日すぎています）`:n===0?'（今日）':n<=30?`（あと${n}日）`:''),n<0];
+}
+function card(kind,it){
+  const k=K[kind],dn=it.state==='done';let w='';
+  if(dn)w=it.doneAt?`<p class="when">${esc(jd(it.doneAt))}</p>`:'';
+  else if(it.due){const [t,o]=dueText(it.due);w=`<p class="when${o?' over':''}">${esc(t)}</p>`}
+  const has=v=>v!==undefined&&v!==null&&v!=='';
+  const L={cost:'かかった費用',recommend:'おすすめしたい人'};
+  const dl=(dn?k.d:k.w).filter(([f])=>!['due','doneAt'].includes(f)&&has(it[f])).map(([f,l])=>`<div><dt>${L[f]||l}</dt><dd>${esc(f==='cost'?yen(it[f]):it[f])}</dd></div>`).join('');
+  return `<article class="card" data-id="${esc(it.id)}"><h3>${esc(it.title)}</h3>${it.author?`<div class="by">${esc(it.author)}</div>`:''}${w}${dl?`<dl>${dl}</dl>`:''}<div class="acts">${dn?'':`<button class="go" data-a="go">${k.go}！</button>`}<button class="txt" data-a="edit">編集</button>${dn?`<button class="txt" data-a="back">${k.back}</button>`:''}</div></article>`;
+}
+function empty(kind,i,q){return `<div class="empty"><img src="${K[kind].img[i]}" alt=""><p>${q?'見つかりませんでした。':K[kind].e[i]}</p></div>`}
+function render(){
+  const v=view(),k=K[v],q=$('#q').value.trim().toLowerCase();
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
+  $('#board').className='board '+v;
+  $('#peg').classList.toggle('on',v==='books');$('#shp').classList.toggle('on',v==='wishes');
+  $('#wT').textContent=k.want;$('#dT').textContent=k.done;
+  if(!loaded[v]){$('#wL').innerHTML=$('#dL').innerHTML='';$('#wN').textContent=$('#dN').textContent='';$('#dS').hidden=true;return}
+  const hit=t=>!q||[t.title,t.author,t.why,t.whyNot,t.summary,t.impressed,t.recommend,t.review].join(' ').toLowerCase().includes(q);
+  const all=data[v],dAll=all.filter(t=>t.state==='done');
+  const ys=[...new Set(dAll.map(t=>(t.doneAt||'').slice(0,4)).filter(Boolean))].sort().reverse(),sel=$('#yr'),old=sel.value;
+  sel.innerHTML=`<option value="">すべての年</option>`+ys.map(y=>`<option value="${esc(y)}">${esc(y)}年</option>`).join('');
+  sel.value=ys.includes(old)?old:'';sel.hidden=!ys.length;
+  const w=all.filter(t=>t.state!=='done'&&hit(t)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(a.createdAt||'').localeCompare(b.createdAt||''));
+  const d=dAll.filter(t=>hit(t)&&(!sel.value||(t.doneAt||'').startsWith(sel.value))).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||'')||(b.createdAt||'').localeCompare(a.createdAt||''));
+  $('#wN').textContent=w.length+k.unit;$('#dN').textContent=d.length+k.unit;
+  $('#wL').innerHTML=w.map(t=>card(v,t)).join('')||empty(v,0,q);
+  $('#dL').innerHTML=d.map(t=>card(v,t)).join('')||empty(v,1,q);
+  const paid=d.filter(t=>typeof t.cost==='number'),s=$('#dS');s.hidden=v!=='wishes'||!paid.length;
+  if(!s.hidden)s.innerHTML=`かかった費用の合計 <b>${yen(paid.reduce((a,t)=>a+t.cost,0))}</b>`;
+  if(loaded.books&&loaded.wishes){const c=x=>data[x].filter(t=>t.state!=='done').length;$('#lead').textContent=`読みたい本 ${c('books')}冊、やりたいこと ${c('wishes')}件`}
+}
+
+/* ---------- 入力画面 ---------- */
+function field([key,label,type,ph],it){
+  const id='f-'+key,v=it[key]??'';
+  if(type==='area')return `<label><span>${label}</span><textarea id="${id}" name="${key}" placeholder="${ph||''}">${esc(v)}</textarea></label>`;
+  if(type==='due')return `<div><label><span>${label}</span><input id="${id}" name="${key}" type="date" value="${esc(v)}"></label><div class="quick">${[['m','今月末'],['q','3か月後'],['y','1年後'],['x','決めない']].map(([a,b])=>`<button type="button" data-due="${a}">${b}</button>`).join('')}</div></div>`;
+  return `<label><span>${label}</span><input id="${id}" name="${key}" type="${type==='date'?'date':'text'}"${type==='num'?' inputmode="numeric"':''} placeholder="${ph||''}" value="${esc(v)}"></label>`;
+}
+function openF(kind,it,state,isNew){
+  const k=K[kind],dn=state==='done';cur={kind,item:it,state,isNew};
+  const moving=dn&&!isNew&&it.state!=='done',b=k.base.map(f=>f[0]==='title'&&kind==='wishes'&&dn?['title','やったこと','text','']:f);
+  $('#dlg').className=kind==='wishes'?'wi':'';$('#dlgI').src=k.img[0];
+  $('#dlgT').textContent=moving?k.done+'にする':(dn?k.done:k.want)+(isNew?'を追加':'を編集');
+  const x=dn&&!it.doneAt?{...it,doneAt:today()}:it;
+  $('#f').innerHTML=b.map(f=>field(f,x)).join('')+(dn?k.d:k.w).map(f=>field(f,x)).join('')
+   +(dn&&!isNew?`<details><summary>${k.old}</summary><div>${k.w.map(f=>field(f,x)).join('')}</div></details>`:'')
+   +`<p id="err" role="alert" hidden></p><div class="fa">${isNew||moving?'':'<button type="button" class="txt" data-del>削除</button>'}<i></i><button type="button" data-close>やめる</button><button class="pri">保存する</button></div>`;
+  $('#dlg').showModal();
+  const e=isNew?$('#f-title'):moving?$('#f-'+k.d[1][0]):null;if(e)e.focus();
+}
+function vals(){const o={};$('#f').querySelectorAll('[name]').forEach(e=>o[e.name]=e.value);return o}
+const err=(m,id)=>{$('#err').textContent=m;$('#err').hidden=false;const e=$(id);if(e)e.focus()};
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||!cur)return;
+  const c=cur,v=vals(),was=c.item,it={...was,state:c.state};
+  for(const key in v)it[key]=v[key].trim();
+  if(!it.title)return err('タイトルを入れてください','#f-title');
+  if('cost' in v){const s=it.cost.normalize('NFKC').replace(/[,、円¥\\\s]/g,'');if(s==='')delete it.cost;else if(!/^\d+$/.test(s))return err('費用は数字で入れてください（例：3500）','#f-cost');else it.cost=Number(s)}
+  if(c.state==='done'&&!it.doneAt)return err('日付を入れてください','#f-doneAt');
+  if(!it.createdAt)it.createdAt=new Date().toISOString();
+  busy=true;const ok=await save(c.kind,it);busy=false;
+  if(!ok)return err('保存できませんでした。入力はそのまま残っています。もう一度お試しください。');
+  $('#dlg').close();
+  const moved=!c.isNew&&was.state!==c.state;
+  if(moved)toast(K[c.kind].done+'に移しました',()=>save(c.kind,was));else toast('保存しました');
+});
+$('#f').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.due){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate(),add=x=>new Date(y,m+x,Math.min(dd,new Date(y,m+x+1,0).getDate()));
+    $('#f-due').value={m:()=>ymd(new Date(y,m+1,0)),q:()=>ymd(add(3)),y:()=>ymd(add(12)),x:()=>''}[b.dataset.due]()}
+  if('close' in b.dataset)$('#dlg').close();
+  if('del' in b.dataset&&cur&&!busy){busy=true;const ok=await del(cur.kind,cur.item);busy=false;if(ok)$('#dlg').close()}
+});
+$('#dlg').addEventListener('close',()=>{cur=null});
+
+/* ---------- 操作 ---------- */
+$('#board').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const v=view();
+  if(b.dataset.new)return openF(v,{id:v[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:''},b.dataset.new,true);
+  const el=b.closest('.card'),it=el&&data[v].find(t=>t.id===el.dataset.id);if(!it)return;
+  if(b.dataset.a==='go')openF(v,it,'done',false);
+  if(b.dataset.a==='edit')openF(v,it,it.state==='done'?'done':'want',false);
+  if(b.dataset.a==='back'){b.disabled=true;if(await save(v,{...it,state:'want'}))toast(K[v].want+'に戻しました（書いた記録は残っています）',()=>save(v,it));else b.disabled=false}
+});
+$('#q').addEventListener('input',render);$('#yr').addEventListener('change',render);
+addEventListener('hashchange',()=>{$('#yr').value='';render()});
+
+render();
+const wait=setTimeout(()=>{note('データにまだつながっていません。少し待つか、開き直してください。')},10000);
+const bad=e=>{clearTimeout(wait);$('#lead').textContent='';note('データを読み込めませんでした（'+(e&&e.code||'エラー')+'）。開き直してください。')};
+openBoard().then(d=>{
+  db=d;
+  for(const c of ['books','wishes'])db.collection(c).onSnapshot(s=>{
+    data[c]=s.docs.map(x=>({...x.data(),id:x.id}));
+    if(s.docs.length||!s.metadata.fromCache)loaded[c]=true;
+    if(loaded.books&&loaded.wishes){clearTimeout(wait);note('')}
+    render();
+  },bad);
+}).catch(bad);
+}
+</script>
+</body>
+</html>
