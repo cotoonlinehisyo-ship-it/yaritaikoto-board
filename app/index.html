@@ -45,8 +45,11 @@ nav a{display:flex;align-items:center;justify-content:center;gap:10px;min-height
 nav a img{width:46px;height:auto}
 nav a[aria-current=page]{background:var(--lav);border-style:solid}
 nav a:last-child[aria-current=page]{background:var(--horn)}
+#sub{display:flex;justify-content:center;gap:8px;margin-top:12px}
+#sub a{min-width:96px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
+#sub a[aria-current=page]{background:var(--mint)}
 
-.tools{display:flex;gap:10px;margin:16px 0}.tools input{flex:1}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.tools input{flex:1 1 200px}
 input,textarea,select{width:100%;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 13px;min-height:46px}
 .tools select{width:auto}
 textarea{min-height:84px;resize:vertical;line-height:1.6;display:block}
@@ -57,16 +60,29 @@ button.txt{border-color:transparent;background:none;padding:0 10px;font-weight:5
 
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;padding-bottom:70px}
 .col{border-radius:30px;padding:18px}
-.books .want{background:var(--lav2)}.books .done{background:var(--mint)}
+.books .want,.movies .want{background:var(--lav2)}.books .done,.movies .done{background:var(--mint)}
 .wishes .want{background:var(--horn2)}.wishes .done{background:var(--pink)}
 .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 h2{margin:0;font-size:22px;line-height:1.2;font-weight:700}
 .ch .n{flex:1}
 .sum{margin:-4px 0 12px}
 .sum b{font-size:26px;line-height:1.1}
-.cards{display:grid;gap:12px}
-.card{background:#fff;border-radius:20px;padding:16px}
-.card h3{margin:0;font-size:18px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+.cards{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 72px 14px;gap:8px;align-items:center;padding:0 12px}
+.wishes .row{grid-template-columns:minmax(0,1fr) 72px minmax(72px,max-content) 14px}
+.hd{font-size:12px;color:var(--sub);margin-bottom:4px}
+.hd span,.row .dt,.row .co{text-align:right}.hd span:first-child{text-align:left}
+.card{background:#fff;border-radius:16px}
+.card summary{list-style:none;cursor:pointer;min-height:50px;border-radius:16px}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"";width:8px;height:8px;border:solid var(--line);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);justify-self:center}
+.card[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.card h3{margin:0;font-size:16px;line-height:1.4;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card[open] h3{white-space:normal;overflow-wrap:anywhere;padding:12px 0 8px}
+.row .dt,.row .co{font-size:14px;white-space:nowrap}
+.row .over{color:var(--warn);font-weight:700}
+.in{padding:0 14px 12px}
+.tag{display:inline-block;background:var(--mint2);border-radius:12px;padding:1px 11px;font-size:13px;margin:0 6px 2px 0}
 .by{color:var(--sub);font-size:14px}
 .when{font-size:14px;margin:2px 0 0;font-weight:700}
 .when.over{color:var(--warn)}
@@ -93,10 +109,10 @@ form{padding:18px 20px 20px;display:grid;gap:14px}
 label span,.lab{display:block;font-size:14px;margin-bottom:4px;font-weight:700}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .quick button{font-weight:500;padding:0 13px}
-details{border-top:2px dashed var(--lav);padding-top:8px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
-summary::before{content:"＋";margin-right:6px}details[open] summary::before{content:"－"}
-details>div{display:grid;gap:14px}
+form details{border-top:2px dashed var(--lav);padding-top:8px}
+form summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+form summary::before{content:"＋";margin-right:6px}form details[open] summary::before{content:"－"}
+form details>div{display:grid;gap:14px}
 .fa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fa i{flex:1}
 #err{color:var(--warn);margin:0;font-weight:700}
 #note{background:var(--pink);padding:10px 20px;text-align:center}
@@ -128,12 +144,13 @@ nav a{font-size:16px;gap:6px}nav a img{width:38px}
 </header>
 <div id="note" role="status" hidden></div>
 <main class="wrap">
-<nav aria-label="切り替え"><a href="#books"><img src="p2.webp" alt="">読書</a><a href="#wishes"><img src="s2.webp" alt="">やりたいこと</a></nav>
+<nav aria-label="切り替え"><a href="#books"><img src="p2.webp" alt="">読書・映画</a><a href="#wishes"><img src="s2.webp" alt="">やりたいこと</a></nav>
+<div id="sub" role="navigation" aria-label="本と映画の切り替え"><a href="#books">本</a><a href="#movies">映画</a></div>
 <p id="home" hidden><b>書き始める前に、ホーム画面に追加してください。</b><br>iPhoneは共有ボタン、Androidはメニューの中の「ホーム画面に追加」です。先に書いた記録は、追加した後の画面に出ないことがあります。</p>
-<div class="tools"><input id="q" type="search" placeholder="ことばで探す" aria-label="ことばで探す"><select id="yr" aria-label="終わったものの年"></select></div>
+<div class="tools"><input id="q" type="search" placeholder="ことばで探す" aria-label="ことばで探す"><select id="gn" aria-label="ジャンル"></select><select id="yr" aria-label="終わったものの年"></select></div>
 <div class="board" id="board">
-<section class="col want"><div class="ch"><h2 id="wT"></h2><span class="n" id="wN"></span><button class="pri" data-new="want">＋ 追加</button></div><div class="cards" id="wL"></div></section>
-<section class="col done"><div class="ch"><h2 id="dT"></h2><span class="n" id="dN"></span><button data-new="done">＋ 追加</button></div><p class="sum" id="dS" hidden></p><div class="cards" id="dL"></div></section>
+<section class="col want"><div class="ch"><h2 id="wT"></h2><span class="n" id="wN"></span><button class="pri" data-new="want">＋ 追加</button></div><p class="sum" id="wS" hidden></p><div class="row hd" id="wH"></div><div class="cards" id="wL"></div></section>
+<section class="col done"><div class="ch"><h2 id="dT"></h2><span class="n" id="dN"></span><button data-new="done">＋ 追加</button></div><p class="sum" id="dS" hidden></p><div class="row hd" id="dH"></div><div class="cards" id="dL"></div></section>
 </div>
 <footer id="web" hidden>
 <p>記録は、この端末のブラウザーの中だけに保存されます。ブラウザーの閲覧データを消すと記録も消えるため、ときどき書き出しておくと安心です。</p>
@@ -162,14 +179,19 @@ const yen=n=>Number(n).toLocaleString('ja-JP')+'円';
 
 /* 種類ごとの言葉と項目。項目は [キー, 見出し, 入力の種類, 入力例] */
 const K={
- books:{want:'読みたい本',done:'読んだ本',go:'読んだ',back:'読みたい本に戻す',unit:'冊',img:['p2.webp','p3.webp'],
-  base:[['title','本のタイトル','text',''],['author','著者（なくてもOK）','text','']],
+ books:{col:'books',day:'読んだ日',genres:['小説','ビジネス','自己啓発','お金','暮らし・実用','健康','エッセイ','漫画','絵本'],want:'読みたい本',done:'読んだ本',go:'読んだ',back:'読みたい本に戻す',unit:'冊',img:['p2.webp','p3.webp'],
+  base:[['title','本のタイトル','text',''],['author','著者（なくてもOK）','text',''],['genre','ジャンル（なくてもOK）','genre','選ぶか、自由に書く']],
   w:[['due','いつまでに','due'],['why','なんのために','area','例：仕事に活かしたい、気分転換に']],
   d:[['doneAt','いつ読んだ','date'],['summary','本の概要','area','どんな本だった？'],['impressed','響いた内容','area','心に残ったところ、使ってみたいこと'],['recommend','どんな人におすすめする？','area','例：働き方に迷っている人']],
   e:['読みたい本は、まだありません。気になる一冊を追加してみましょう。','読み終わった本が、ここに並びます。'],old:'読む前に書いたこと'},
- wishes:{want:'やりたいこと',done:'やったこと',go:'やった',back:'やりたいことに戻す',unit:'件',img:['s2.webp','s3.webp'],
+ movies:{col:'books',day:'観た日',genres:['ヒューマンドラマ','恋愛','コメディ','アクション','SF・ファンタジー','サスペンス','ホラー','アニメ','ドキュメンタリー'],want:'観たい映画',done:'観た映画',go:'観た',back:'観たい映画に戻す',unit:'本',img:['p2.webp','p3.webp'],
+  base:[['title','映画のタイトル','text',''],['author','監督・出演（なくてもOK）','text',''],['genre','ジャンル（なくてもOK）','genre','選ぶか、自由に書く']],
+  w:[['due','いつまでに','due'],['why','なんのために','area','例：気分転換に、すすめられたから']],
+  d:[['doneAt','いつ観た','date'],['summary','映画の概要','area','どんな映画だった？'],['impressed','響いた内容','area','心に残った場面やセリフ'],['recommend','どんな人におすすめする？','area','例：思いきり泣きたい人']],
+  e:['観たい映画は、まだありません。気になる一本を追加してみましょう。','観終わった映画が、ここに並びます。'],old:'観る前に書いたこと'},
+ wishes:{col:'wishes',day:'やった日',want:'やりたいこと',done:'やったこと',go:'やった',back:'やりたいことに戻す',unit:'件',img:['s2.webp','s3.webp'],
   base:[['title','やりたいこと','text','']],
-  w:[['due','いつまでに','due'],['why','なんのために','area','やったらどうなれそう？'],['whyNot','今やっていない理由','area','例：時間がない、一人だと行きにくい']],
+  w:[['due','いつまでに','due'],['budget','かかりそうな費用（円）','num','例：3500'],['why','なんのために','area','やったらどうなれそう？'],['whyNot','今やっていない理由','area','例：時間がない、一人だと行きにくい']],
   d:[['doneAt','いつやった','date'],['review','どうだったか','area','やってみた感想'],['cost','かかった費用（円）','num','例：3500']],
   e:['やりたいことは、まだありません。小さなことから書いてみましょう。','やったことが、ここに並びます。'],old:'やる前に書いたこと'}
 };
@@ -177,7 +199,10 @@ const data={books:[],wishes:[]};
 const loaded={books:false,wishes:false};
 let db=null,cur=null,undo=null,tt,busy=false; // cur = 開いている入力画面 {kind,item,state,isNew}
 
-const view=()=>location.hash==='#wishes'?'wishes':'books';
+const view=()=>K[location.hash.slice(1)]?location.hash.slice(1):'books';
+// 本と映画は同じ場所に保存し、media で見分ける（media がない以前の記録は本）
+const list=v=>data[K[v].col].filter(t=>v==='wishes'||(t.media==='movie')===(v==='movies'));
+const opened=new Set(); // 詳細を開いている記録
 function toast(m,fn){$('#tm').textContent=m;undo=fn||null;$('#tu').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,fn?8000:3500)}
 $('#tu').onclick=async()=>{const f=undo;undo=null;$('#toast').hidden=true;if(f)await f()};
 function note(m){$('#note').textContent=m||'';$('#note').hidden=!m}
@@ -185,45 +210,58 @@ function note(m){$('#note').textContent=m||'';$('#note').hidden=!m}
 async function save(kind,it){
   if(!db){toast('保存先につながっていません');return false}
   const {id,...d}=it;d.updatedAt=new Date().toISOString();
-  try{await db.doc(kind+'/'+id).set(d);return true}catch(e){toast('保存できませんでした（'+(e&&e.code||'通信エラー')+'）');return false}
+  try{await db.doc(K[kind].col+'/'+id).set(d);return true}catch(e){toast('保存できませんでした（'+(e&&e.code||'通信エラー')+'）');return false}
 }
-async function del(kind,it){try{await db.doc(kind+'/'+it.id).delete();toast('削除しました',()=>save(kind,it));return true}catch(e){toast('削除できませんでした');return false}}
+async function del(kind,it){try{await db.doc(K[kind].col+'/'+it.id).delete();toast('削除しました',()=>save(kind,it));return true}catch(e){toast('削除できませんでした');return false}}
 
 /* ---------- 表示 ---------- */
 function dueText(s){
   const n=Math.round((pd(s)-pd(today()))/864e5);
   return [jd(s)+'まで'+(n<0?`（${-n}日すぎています）`:n===0?'（今日）':n<=30?`（あと${n}日）`:''),n<0];
 }
+function sd(s){ // 一覧用の短い日付。300日より離れた日だけ年をつける
+  const d=pd(s),t=`${d.getMonth()+1}/${d.getDate()}`;
+  return Math.abs(d-pd(today()))/864e5>300?d.getFullYear()+'/'+t:t;
+}
 function card(kind,it){
   const k=K[kind],dn=it.state==='done';let w='';
   if(dn)w=it.doneAt?`<p class="when">${esc(jd(it.doneAt))}</p>`:'';
   else if(it.due){const [t,o]=dueText(it.due);w=`<p class="when${o?' over':''}">${esc(t)}</p>`}
   const has=v=>v!==undefined&&v!==null&&v!=='';
-  const L={cost:'かかった費用',recommend:'おすすめしたい人'};
-  const dl=(dn?k.d:k.w).filter(([f])=>!['due','doneAt'].includes(f)&&has(it[f])).map(([f,l])=>`<div><dt>${L[f]||l}</dt><dd>${esc(f==='cost'?yen(it[f]):it[f])}</dd></div>`).join('');
-  return `<article class="card" data-id="${esc(it.id)}"><h3>${esc(it.title)}</h3>${it.author?`<div class="by">${esc(it.author)}</div>`:''}${w}${dl?`<dl>${dl}</dl>`:''}<div class="acts">${dn?'':`<button class="go" data-a="go">${k.go}！</button>`}<button class="txt" data-a="edit">編集</button>${dn?`<button class="txt" data-a="back">${k.back}</button>`:''}</div></article>`;
+  const L={cost:'かかった費用',budget:'かかりそうな費用',recommend:'おすすめしたい人'};
+  const dl=(dn?k.d:k.w).filter(([f])=>!['due','doneAt'].includes(f)&&has(it[f])).map(([f,l])=>`<div><dt>${L[f]||l}</dt><dd>${esc(f==='cost'||f==='budget'?yen(it[f]):it[f])}</dd></div>`).join('');
+  const day=dn?it.doneAt:it.due,fee=dn?it.cost:it.budget,late=!dn&&it.due&&it.due<today();
+  return `<details class="card" data-id="${esc(it.id)}"${opened.has(it.id)?' open':''}><summary class="row"><h3>${esc(it.title)}</h3><span class="dt${late?' over':''}">${day?esc(sd(day)):'－'}</span>${kind==='wishes'?`<span class="co">${has(fee)?esc(yen(fee)):'－'}</span>`:''}</summary><div class="in">${it.genre?`<span class="tag">${esc(it.genre)}</span>`:''}${it.author?`<div class="by">${esc(it.author)}</div>`:''}${w}${dl?`<dl>${dl}</dl>`:''}<div class="acts">${dn?'':`<button class="go" data-a="go">${k.go}！</button>`}<button class="txt" data-a="edit">編集</button>${dn?`<button class="txt" data-a="back">${k.back}</button>`:''}</div></div></details>`;
 }
 function empty(kind,i,q){return `<div class="empty"><img src="${K[kind].img[i]}" alt=""><p>${q?'見つかりませんでした。':K[kind].e[i]}</p></div>`}
 function render(){
   const v=view(),k=K[v],q=$('#q').value.trim().toLowerCase();
-  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',(a.hash==='#wishes')===(v==='wishes')?'page':'false'));
+  document.querySelectorAll('#sub a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));$('#sub').hidden=v==='wishes';
   $('#board').className='board '+v;
-  $('#peg').classList.toggle('on',v==='books');$('#shp').classList.toggle('on',v==='wishes');
+  $('#peg').classList.toggle('on',v!=='wishes');$('#shp').classList.toggle('on',v==='wishes');
   $('#wT').textContent=k.want;$('#dT').textContent=k.done;
-  if(!loaded[v]){$('#wL').innerHTML=$('#dL').innerHTML='';$('#wN').textContent=$('#dN').textContent='';$('#dS').hidden=true;return}
-  const hit=t=>!q||[t.title,t.author,t.why,t.whyNot,t.summary,t.impressed,t.recommend,t.review].join(' ').toLowerCase().includes(q);
-  const all=data[v],dAll=all.filter(t=>t.state==='done');
+  $('#wH').hidden=$('#dH').hidden=true;
+  if(!loaded[k.col]){$('#wS').hidden=true;$('#wL').innerHTML=$('#dL').innerHTML='';$('#wN').textContent=$('#dN').textContent='';$('#dS').hidden=true;return}
+  const hit=t=>!q||[t.title,t.author,t.genre,t.why,t.whyNot,t.summary,t.impressed,t.recommend,t.review].join(' ').toLowerCase().includes(q);
+  const all=list(v),dAll=all.filter(t=>t.state==='done');
   const ys=[...new Set(dAll.map(t=>(t.doneAt||'').slice(0,4)).filter(Boolean))].sort().reverse(),sel=$('#yr'),old=sel.value;
   sel.innerHTML=`<option value="">すべての年</option>`+ys.map(y=>`<option value="${esc(y)}">${esc(y)}年</option>`).join('');
   sel.value=ys.includes(old)?old:'';sel.hidden=!ys.length;
-  const w=all.filter(t=>t.state!=='done'&&hit(t)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(a.createdAt||'').localeCompare(b.createdAt||''));
-  const d=dAll.filter(t=>hit(t)&&(!sel.value||(t.doneAt||'').startsWith(sel.value))).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||'')||(b.createdAt||'').localeCompare(a.createdAt||''));
+  const gs=[...new Set(all.map(t=>t.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja')),gn=$('#gn'),og=gn.value;
+  gn.innerHTML=`<option value="">すべてのジャンル</option>`+gs.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
+  gn.value=gs.includes(og)?og:'';gn.hidden=!gs.length;
+  const ok=t=>hit(t)&&(!gn.value||t.genre===gn.value);
+  const w=all.filter(t=>t.state!=='done'&&ok(t)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(a.createdAt||'').localeCompare(b.createdAt||''));
+  const d=dAll.filter(t=>ok(t)&&(!sel.value||(t.doneAt||'').startsWith(sel.value))).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||'')||(b.createdAt||'').localeCompare(a.createdAt||''));
   $('#wN').textContent=w.length+k.unit;$('#dN').textContent=d.length+k.unit;
-  $('#wL').innerHTML=w.map(t=>card(v,t)).join('')||empty(v,0,q);
-  $('#dL').innerHTML=d.map(t=>card(v,t)).join('')||empty(v,1,q);
-  const paid=d.filter(t=>typeof t.cost==='number'),s=$('#dS');s.hidden=v!=='wishes'||!paid.length;
-  if(!s.hidden)s.innerHTML=`かかった費用の合計 <b>${yen(paid.reduce((a,t)=>a+t.cost,0))}</b>`;
-  if(loaded.books&&loaded.wishes){const c=x=>data[x].filter(t=>t.state!=='done').length;$('#lead').textContent=`読みたい本 ${c('books')}冊、やりたいこと ${c('wishes')}件`}
+  $('#wL').innerHTML=w.map(t=>card(v,t)).join('')||empty(v,0,q||gn.value);
+  $('#dL').innerHTML=d.map(t=>card(v,t)).join('')||empty(v,1,q||gn.value||sel.value);
+  const hd=(id,n,day)=>{$(id).hidden=!n;$(id).innerHTML=`<span>タイトル</span><span>${day}</span>${v==='wishes'?'<span>費用</span>':''}`};
+  hd('#wH',w.length,'期日');hd('#dH',d.length,k.day);
+  const total=(id,ts,key,label)=>{const p=ts.filter(t=>typeof t[key]==='number');$(id).hidden=v!=='wishes'||!p.length;$(id).innerHTML=`${label} <b>${yen(p.reduce((a,t)=>a+t[key],0))}</b>`};
+  total('#wS',w,'budget','かかりそうな費用の合計');total('#dS',d,'cost','かかった費用の合計');
+  if(loaded.books&&loaded.wishes){const c=x=>list(x).filter(t=>t.state!=='done').length;$('#lead').textContent=`本 ${c('books')}冊、映画 ${c('movies')}本、やりたいこと ${c('wishes')}件`}
 }
 
 /* ---------- 入力画面 ---------- */
@@ -231,6 +269,8 @@ function field([key,label,type,ph],it){
   const id='f-'+key,v=it[key]??'';
   if(type==='area')return `<label><span>${label}</span><textarea id="${id}" name="${key}" placeholder="${ph||''}">${esc(v)}</textarea></label>`;
   if(type==='due')return `<div><label><span>${label}</span><input id="${id}" name="${key}" type="date" value="${esc(v)}"></label><div class="quick">${[['m','今月末'],['q','3か月後'],['y','1年後'],['x','決めない']].map(([a,b])=>`<button type="button" data-due="${a}">${b}</button>`).join('')}</div></div>`;
+  if(type==='genre'){const g=[...new Set([...K[cur.kind].genres,...list(cur.kind).map(t=>t.genre).filter(Boolean)])];return `<div><label><span>${label}</span><input id="${id}" name="${key}" type="text" placeholder="${ph}" value="${esc(v)}"></label><div class="quick">${g.map(x=>`<button type="button" data-genre="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`}
+  if(key==='cost'&&typeof it.budget==='number')ph='予定は'+yen(it.budget);
   return `<label><span>${label}</span><input id="${id}" name="${key}" type="${type==='date'?'date':'text'}"${type==='num'?' inputmode="numeric"':''} placeholder="${ph||''}" value="${esc(v)}"></label>`;
 }
 function openF(kind,it,state,isNew){
@@ -252,7 +292,7 @@ $('#f').addEventListener('submit',async e=>{
   const c=cur,v=vals(),was=c.item,it={...was,state:c.state};
   for(const key in v)it[key]=v[key].trim();
   if(!it.title)return err('タイトルを入れてください','#f-title');
-  if('cost' in v){const s=it.cost.normalize('NFKC').replace(/[,、円¥\\\s]/g,'');if(s==='')delete it.cost;else if(!/^\d+$/.test(s))return err('費用は数字で入れてください（例：3500）','#f-cost');else it.cost=Number(s)}
+  for(const key of ['budget','cost'])if(key in v){const s=it[key].normalize('NFKC').replace(/[,、円¥\\\s]/g,'');if(s==='')delete it[key];else if(!/^\d+$/.test(s)){const x=$('#f-'+key).closest('details');if(x)x.open=true;return err('費用は数字で入れてください（例：3500）','#f-'+key)}else it[key]=Number(s)}
   if(c.state==='done'&&!it.doneAt)return err('日付を入れてください','#f-doneAt');
   if(!it.createdAt)it.createdAt=new Date().toISOString();
   busy=true;const ok=await save(c.kind,it);busy=false;
@@ -265,6 +305,7 @@ $('#f').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.due){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate(),add=x=>new Date(y,m+x,Math.min(dd,new Date(y,m+x+1,0).getDate()));
     $('#f-due').value={m:()=>ymd(new Date(y,m+1,0)),q:()=>ymd(add(3)),y:()=>ymd(add(12)),x:()=>''}[b.dataset.due]()}
+  if(b.dataset.genre)$('#f-genre').value=b.dataset.genre;
   if('close' in b.dataset)$('#dlg').close();
   if('del' in b.dataset&&cur&&!busy){busy=true;const ok=await del(cur.kind,cur.item);busy=false;if(ok)$('#dlg').close()}
 });
@@ -273,14 +314,15 @@ $('#dlg').addEventListener('close',()=>{cur=null});
 /* ---------- 操作 ---------- */
 $('#board').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const v=view();
-  if(b.dataset.new)return openF(v,{id:v[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:''},b.dataset.new,true);
-  const el=b.closest('.card'),it=el&&data[v].find(t=>t.id===el.dataset.id);if(!it)return;
+  if(b.dataset.new)return openF(v,{...(v==='movies'?{media:'movie'}:{}),id:v[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:''},b.dataset.new,true);
+  const el=b.closest('.card'),it=el&&list(v).find(t=>t.id===el.dataset.id);if(!it)return;
   if(b.dataset.a==='go')openF(v,it,'done',false);
   if(b.dataset.a==='edit')openF(v,it,it.state==='done'?'done':'want',false);
   if(b.dataset.a==='back'){b.disabled=true;if(await save(v,{...it,state:'want'}))toast(K[v].want+'に戻しました（書いた記録は残っています）',()=>save(v,it));else b.disabled=false}
 });
-$('#q').addEventListener('input',render);$('#yr').addEventListener('change',render);
-addEventListener('hashchange',()=>{$('#yr').value='';render()});
+$('#board').addEventListener('toggle',e=>{const c=e.target;if(c.matches?.('.card'))opened[c.open?'add':'delete'](c.dataset.id)},true);
+$('#q').addEventListener('input',render);$('#gn').addEventListener('change',render);$('#yr').addEventListener('change',render);
+addEventListener('hashchange',()=>{$('#yr').value=$('#gn').value='';render()});
 
 render();
 const wait=setTimeout(()=>{note('データにまだつながっていません。少し待つか、開き直してください。')},10000);
